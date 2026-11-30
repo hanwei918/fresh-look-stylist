@@ -68,6 +68,13 @@
       margin-top: 4px;
     }
     .btn:hover { opacity: .92; }
+    button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+    .fab {
+      position: fixed; right: 16px; bottom: 16px; z-index: 998;
+      background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    }
     .example {
       background: var(--bg);
       border-radius: 10px;
@@ -100,7 +107,8 @@
         <li><strong>Answer Part A</strong> of the short form, then come back to this page.<br>
           <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSciSau6iHzYP2vwCff9kcfkynZ1adbXwrXYgC2nfmv9ewEGww/viewform" target="_blank" rel="noopener">Open the form</a>
         </li>
-        <li><strong>Chat with the stylist</strong> (chat window at the bottom right). Tell it your occasion and send a photo of 3–6 clothes you own, or describe them.
+        <li><strong>Chat with the stylist.</strong> Tell it your occasion and send a photo of 3–6 clothes you own (tap <strong>+</strong> in the chat box), or describe them.<br>
+          <button class="btn" type="button" onclick="openChat()">Open the chat</button>
           <div class="example">Example: "I have a friend's birthday dinner on Saturday, smart casual. These are my clothes." + a photo of clothes laid on your bed.</div>
         </li>
         <li><strong>Keep chatting</strong> until it gives you outfit ideas and asks which one you'd try.</li>
@@ -113,15 +121,23 @@
       <ul class="small" style="margin:0; padding-left:18px;">
         <li>Photos should show clothes only. Please don't include faces or personal details.</li>
         <li>Messages and photos are processed by Google's AI service and used only for this coursework.</li>
-        <li>Use "Start new chat" (top of the chat window) if you want to try again.</li>
+        <li>Use "Start new chat" (top of the chat window) if you want to try again. Closed the chat? Tap "Chat with the stylist" at the bottom right.</li>
       </ul>
     </div>
 
     <footer class="small">SMU MITB · IS626 Digital Technologies and Sustainability · Group project prototype</footer>
   </main>
 
+  <button class="fab" type="button" onclick="openChat()">Chat with the stylist</button>
+
   <!-- CX Agent Studio web widget -->
   <script>
+    function openChat() {
+      const c = document.querySelector("chat-messenger-container");
+      if (!c) return;
+      c.removeAttribute("dialogopen");
+      requestAnimationFrame(() => c.setAttribute("dialogopen", ""));
+    }
     window.addEventListener("chat-messenger-loaded", () => {
       chatSdk.registerContext(
         chatSdk.prebuilts.ces.createContext({
